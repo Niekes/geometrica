@@ -118,4 +118,4 @@ must be green for the merge.
 
 ## Agent skills
 
-Skills are not vendored here. They live in the home repo (`~/Developer/home/skills`, linked globally as `~/.agents/skills` and `~/.claude/skills`). This repo's skill: `geometrica-recreate` (rebuild a reference image as a Geometrica artwork through WebMCP).
+Project skills live in this repo under `.agents/skills/<name>/`, with `.claude/skills/<name>` symlinked to it, so every agent sees them. Global skills live in the home repo (`~/Developer/home/skills`, linked as `~/.agents/skills` and `~/.claude/skills`). A project skill never takes a global skill's name. This repo's skill: `recreate` (rebuild a reference image as a Geometrica artwork through WebMCP).
