@@ -115,3 +115,7 @@ Whatever a component can do, a component does:
 There is no release pipeline. `main` deploys to GitHub Pages through
 `.github/workflows/deploy.yml` on every push; CI (`.github/workflows/ci.yml`)
 must be green for the merge.
+
+## Agent skills
+
+Skills are not vendored here. They live in the home repo (`~/Developer/home/skills`, linked globally as `~/.agents/skills` and `~/.claude/skills`). This repo's skill: `geometrica-recreate` (rebuild a reference image as a Geometrica artwork through WebMCP).
