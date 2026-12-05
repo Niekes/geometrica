@@ -1,12 +1,12 @@
 ---
 name: recreate
 description: Recreate a reference (a logo, icon or pattern as PNG, SVG or an image pasted into the chat) as a Geometrica artwork through WebMCP, rebuilding its construction from presets, repetitions and color ramps instead of copying its outline. Use whenever the user pastes or points to a logo or image and wants it rebuilt, recreated, redrawn or imitated in Geometrica or "in this app", even without naming the skill.
-argument-hint: [path to reference] [hints]
+argument-hint: '[path to reference] [hints]'
 ---
 
-Recreate the reference as a Geometrica artwork. The reference is a file whose path is the first word of `$ARGUMENTS`, or, when that word is no existing path, the picture the user pasted into the conversation. Every other word is a hint from the user and outranks your own analysis.
+Recreate the reference as a Geometrica artwork. The reference is a file whose path is the first word of `$ARGUMENTS`, or, when that word is no existing path, the picture the user pasted into the conversation. Every other word is a hint from the user and outranks your own analysis. A URL among the hints, such as `http://localhost:5173/` for a dev server, is where Geometrica runs; without one it runs at `https://geometrica.niekes.com/`.
 
-Your target is the reference's **construction**: the rule that generates it, a shape repeated so many times, at such a distance, turned around such a center. Every reference has one, a company's logo above all. Where likeness and construction conflict, the construction wins: a geometric reinterpretation whose rule shows beats a traced copy. A recreation that shares the construction but misses a color is a success; one that copies the outline without a repetition is not. Name things by [GLOSSARY.md](../../../GLOSSARY.md).
+Your target is the reference's **construction**: the rule that generates it, a shape repeated so many times, at such a distance, turned around such a center. Every reference has one, a company's logo above all. Where likeness and construction conflict, the construction wins: a geometric reinterpretation whose rule shows beats a traced copy. A recreation that shares the construction but misses a color is a success; one that copies the outline without a repetition is not. Name things by Geometrica's [glossary](https://github.com/Niekes/geometrica/blob/main/GLOSSARY.md).
 
 ## 1. Read the reference
 
@@ -39,23 +39,16 @@ Done when every visible element of the reference belongs to a layer, or is liste
 
 ## 3. Open Geometrica
 
-1. `curl -s -o /dev/null -w '%{http_code}' http://localhost:5173/geometrica/` must print 200. Otherwise start `npm run dev` in the background and repeat until it does.
-2. Open `http://localhost:5173/geometrica/` in a new tab with Claude in Chrome (`tabs_context_mcp`, `tabs_create_mcp`, `navigate`).
-3. In `javascript_tool`, `(await document.modelContext.getTools()).map((t) => t.name)` lists `get_artwork` and `set_artwork`. Without `document.modelContext` the browser lacks WebMCP: tell the user, and stop.
+The browser is reached through Chrome DevTools MCP with WebMCP enabled (its `new_page`, `list_webmcp_tools` and `execute_webmcp_tool` tools). Without them, tell the user to follow _Use with AI_ in Geometrica, and stop.
 
-Done when both artwork tools are listed.
+1. Open Geometrica (the URL from the hints, or `https://geometrica.niekes.com/`) with `new_page`.
+2. `list_webmcp_tools` lists `get_artwork` and `set_artwork`. Without them the browser lacks WebMCP: tell the user, and stop.
+
+Done when both artwork tools are listed. Their descriptions and the input schema of `set_artwork` describe every field, bound and color ramp.
 
 ## 4. Build
 
-Call `set_artwork` in `javascript_tool`; `executeTool` takes the tool object and the input as an object:
-
-```js
-const mc = document.modelContext;
-const tool = (await mc.getTools()).find((t) => t.name === 'set_artwork');
-await mc.executeTool(tool, { background: { … }, layers: [ … ] });
-```
-
-The field descriptions live in [artworkTools.ts](../../../src/lib/artworkTools.ts), the bounds in [ranges.ts](../../../src/config/ranges.ts), the color ramps in [colorInterPolators.ts](../../../src/config/colorInterPolators.ts) (custom ramps spelled out, the rest from d3-scale-chromatic).
+Call `set_artwork` with `execute_webmcp_tool`, the artwork as a JSON string in `input`: `{ "background": { … }, "layers": [ … ] }`.
 
 Build the construction step by step, the way it generates the artwork:
 
@@ -67,7 +60,7 @@ Each step is one `set_artwork` call with the whole artwork so far. Done when the
 
 ## 5. Compare and correct
 
-Up to three rounds, not counting the build steps of step 4: read the surface's place with `document.querySelector('svg[viewBox="0 0 1024 1024"]').getBoundingClientRect()` right before each capture (it moves when the panel changes), and capture exactly that region with the `computer` action `zoom`. The region is in the screenshot's coordinate frame, which every `screenshot` reports (e.g. `1568x741`) and which can be smaller than the page: multiply the rect by frame width / `innerWidth`. Set it beside the reference and compare counts, proportions, positions, colors and stroke weights. Correct the largest deviation: `get_artwork` returns the artwork as a JSON string; parse it, drop `selectedLayer`, change what is off, and pass it to `set_artwork`.
+Up to three rounds, not counting the build steps of step 4. Capture the surface with `take_snapshot`, then `take_screenshot` with the `uid` of the `main` element, which holds the surface. Set it beside the reference and compare counts, proportions, positions, colors and stroke weights. Correct the largest deviation: `get_artwork` returns the artwork as a JSON string; parse it, drop `selectedLayer`, change what is off, and pass it to `set_artwork`.
 
 Done when the capture shows the reference's construction, or after the third round.
 
@@ -75,7 +68,7 @@ Done when the capture shows the reference's construction, or after the third rou
 
 Leave the tab open, so the user sees the artwork.
 
-1. The link: `location.href` through `javascript_tool`.
+1. The link, as `list_pages` shows it for the page.
 2. The construction as built, one line per layer: shape, repetition, color ramp.
 3. Every deviation from the reference, each with its reason (an engine limit, the layer budget, a hint).
 4. Proposed recipes: what this run taught about the engine, one line each, phrased so it helps with any reference. Add them to [recipes.md](recipes.md) once the user agrees.

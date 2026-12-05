@@ -23,6 +23,7 @@ What the engine can and cannot do, learned while recreating references. Each ent
 
 Layer colors come only from color ramps; the background takes any CSS color.
 
+- The ramps are d3-scale-chromatic's, plus five of Geometrica's own, first to last color: BlueToPink `#00adf6` → `#e701e6` (Lab); Yoda `#FF0099` → `#493240` (Lab); Megatron `#C6FFDD` `#FBD786` `#ec38bc`; Argon `#03001e` `#7303c0` `#000` `#fff` `#ec38bc` `#fdeff9`; Gold `#5e3d0c` `#b8862d` `#f6e3a1` `#d4a640` `#7a5418` (the last three as an RGB basis spline).
 - Without `applyColorSchemeToEachShape`, instance i takes the ramp at `i / (amount − 1)`. A single instance shows the ramp's first color, or its last with `flipColorInterpolator`.
 - Cyclic ramps (Sinebow, Rainbow) are equal at both ends, so a repetition of two instances is one color.
 - **Flat outline in a repeated layer**: `applyColorSchemeToEachShape` with a radial gradient centers the ramp on each instance with half its larger side as radius. The outline of a circle or a square sits at t ≥ 1, so a stroke-only layer shows the ramp's last color flat. Ellipses, long rects and elongated shapes span t from short side over long side to 1 and stay graded.
