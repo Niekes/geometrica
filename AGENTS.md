@@ -118,4 +118,4 @@ must be green for the merge.
 
 ## Agent skills
 
-Project skills live in this repo under `.agents/skills/<name>/`, with `.claude/skills/<name>` symlinked to it, so every agent sees them. Global skills live in the home repo (`~/Developer/home/skills`, linked as `~/.agents/skills` and `~/.claude/skills`). A project skill never takes a global skill's name. This repo's skill: `recreate` (rebuild a reference image as a Geometrica artwork through WebMCP).
+Project skills live in this repo under `.agents/skills/<name>/`, with `.claude/skills/<name>` symlinked to it, so every agent sees them. Global skills live in the home repo (`~/Developer/home/skills`, linked as `~/.agents/skills` and `~/.claude/skills`). A project skill never takes a global skill's name. This repo's skill: `recreate` (rebuild a reference image as a Geometrica artwork through WebMCP). It also serves visitors of the live site, who install it with `npx skills add Niekes/geometrica --skill recreate` (the _Use with AI_ dialog shows the line), so it reaches no file outside its own folder.

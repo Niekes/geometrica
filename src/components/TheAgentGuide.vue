@@ -7,6 +7,8 @@ const showAgentGuide = defineModel<boolean>({ default: false });
 const install =
     'claude mcp add --scope user chrome-devtools -- npx -y chrome-devtools-mcp@latest --categoryExperimentalWebmcp=true --chromeArg=--enable-features=WebMCP';
 
+const installSkill = 'npx skills add Niekes/geometrica --skill recreate';
+
 // where the app really runs, such as another dev server port or a fork
 const prompt = `Open ${window.location.origin}${import.meta.env.BASE_URL} and draw a tunnel of twenty rounded squares spiralling inwards in magma colors.`;
 </script>
@@ -65,6 +67,17 @@ const prompt = `Open ${window.location.origin}${import.meta.env.BASE_URL} and dr
                     The browser's back button undoes the agent's changes, except the first one after
                     opening Geometrica without a link.
                 </p>
+            </section>
+
+            <section class="flex flex-col gap-2">
+                <h4 class="font-semibold">3. Recreate a reference</h4>
+                <p>
+                    To rebuild a reference, a PNG or SVG, as an artwork, install the
+                    <code>recreate</code> skill once:
+                </p>
+                <BaseTerminal prefix="$" :code="installSkill" />
+                <p>Then give it the file, or paste the picture into the chat:</p>
+                <BaseTerminal prefix=">" code="/recreate ~/Desktop/logo.png" />
             </section>
         </div>
     </BaseModal>
