@@ -14,6 +14,11 @@ const appDescription: string = import.meta.env.VITE_APP_DESCRIPTION;
 // the logo is an artwork made with Geometrica, kept apart from the gallery so reordering it never swaps the logo
 const logoUrl: string = `${import.meta.env.BASE_URL}logo.svg`;
 const repoUrl = 'https://github.com/niekes/geometrica';
+const privacyUrl: string = `${import.meta.env.BASE_URL}privacy.html`;
+const menuLinks = [
+    { label: 'GitHub', href: repoUrl, target: '_blank' },
+    { label: 'Privacy', href: privacyUrl, target: undefined }
+];
 </script>
 
 <template>
@@ -61,13 +66,15 @@ const repoUrl = 'https://github.com/niekes/geometrica';
             >
                 <slot name="secondary" />
                 <a
+                    v-for="link in menuLinks"
+                    :key="link.label"
                     class="btn btn-ghost btn-sm"
-                    :href="repoUrl"
-                    target="_blank"
-                >
-                    GitHub
-                </a>
+                    :href="link.href"
+                    :target="link.target"
+                    v-text="link.label"
+                />
             </div>
+            <a class="btn btn-ghost btn-sm max-sm:hidden" :href="privacyUrl">Privacy</a>
             <a
                 class="btn btn-ghost btn-circle max-sm:hidden"
                 :href="repoUrl"
